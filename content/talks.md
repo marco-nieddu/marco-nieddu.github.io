@@ -1,5 +1,7 @@
 ---
 title: "Public Talks & Media"
 layout: "talks"
-# The lists come from data/talks.yaml.
+# The text below appears above the list. The list comes from data/talks.yaml.
 ---
+
+I coordinated the 31st, 32nd and 33rd editions of the *Rapporto CRENoS sull’Economia della Sardegna* and I am involved in several projects on local development and human capital. Below are talks and interviews for a general audience, mostly on the Sardinian economy.
