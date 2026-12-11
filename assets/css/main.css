@@ -13,7 +13,8 @@
   src: url("../fonts/instrument-serif-latin-ext-italic.woff2") format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
-/* Colors: light and dark */
+/* Colors: light and dark. Dark follows the visitor's system setting, unless they pick
+   light or dark with the button in the header (data-theme on <html>, kept in the browser). */
 :root {
   --bg: #ffffff;
   --text: #1e2328;
@@ -28,7 +29,7 @@
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #161a1e;
     --text: #e4e7ea;
     --muted: #9aa2aa;
@@ -37,6 +38,17 @@
     --accent-hover: #b5d1ee;
   }
 }
+/* Same dark colors as above, when picked with the button */
+:root[data-theme="dark"] {
+  --bg: #161a1e;
+  --text: #e4e7ea;
+  --muted: #9aa2aa;
+  --rule: #2b3238;
+  --accent: #8ab6e3;
+  --accent-hover: #b5d1ee;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
 
 /* Base */
 *, *::before, *::after { box-sizing: border-box; }
@@ -75,6 +87,13 @@ p { margin: 0 0 1rem; }
 .site-header ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; margin: 0; padding: 0; }
 .site-header nav a { color: var(--muted); text-decoration: none; }
 .site-header nav a:hover, .site-header nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent); }
+.site-header nav { margin-left: auto; }
+/* Theme button (automatic / light / dark): shows the icon of the current choice */
+.theme-toggle { display: inline-flex; align-items: center; padding: 0.2rem; margin: -0.2rem -0.2rem -0.2rem 0; border: 0; background: none; color: var(--muted); cursor: pointer; align-self: center; }
+.theme-toggle:hover { color: var(--text); }
+.theme-toggle[hidden] { display: none; }
+.theme-toggle svg { display: none; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme]) .theme-auto, :root[data-theme="light"] .theme-light, :root[data-theme="dark"] .theme-dark { display: block; }
 
 main { padding: 2.5rem 0 3rem; }
 
@@ -160,6 +179,17 @@ address { font-style: normal; }
 /* Footer */
 .site-footer { border-top: 1px solid var(--rule); padding: 1.25rem 0 2.5rem; color: var(--muted); font-size: 0.9rem; }
 .site-footer p { margin: 0; }
+
+/* Narrow screens: name and theme button on the first line, menu below
+   (side by side, name, menu and button need about 790px; in media queries 1rem = 16px) */
+@media (max-width: 50rem) {
+  .site-header nav { order: 1; flex-basis: 100%; margin-left: 0; }
+}
+/* Home page between phone and full width: the name is hidden there, so menu and button share one line */
+@media (min-width: 40.01rem) and (max-width: 50rem) {
+  .home .site-name { display: none; }
+  .home .site-header nav { order: 0; flex-basis: auto; margin-left: auto; }
+}
 
 /* Phones */
 @media (max-width: 40rem) {

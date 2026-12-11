@@ -10,6 +10,8 @@
 {{ if fileExists "static/img/photo.jpg" }}<meta property="og:image" content="{{ "img/photo.jpg" | absURL }}">{{ end }}
 <link rel="canonical" href="{{ .Permalink }}">
 <link rel="preload" href="{{ "fonts/instrument-serif-latin-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+{{/* Light or dark picked with the theme button (see header.html), applied before the page is drawn */}}
+<script>try { var t = localStorage.getItem("theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 {{/* Fixed file name plus a version number: pages a browser has kept from before an update still find a stylesheet. */}}
 {{ $css := resources.Get "css/main.css" | minify }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}?v={{ substr (md5 $css.Content) 0 10 }}">
