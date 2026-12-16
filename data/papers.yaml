@@ -152,21 +152,31 @@ sections:
   - heading: "Working papers and work in progress"
     papers:
       - title: "Signal Extraction in Centralized Assignment: Evidence from Teacher Recruiting"
-        url: "https://docs.iza.org/dp19098.pdf"
+        url: "/files/papers/signal-extraction.pdf"
         coauthors: ["Matteo Bobba", "Tim Ederer", "Gianmarco León-Ciliotta", "Christopher Neilson"]
         abstract: >-
           We study the design of decentralized signal extraction in centralized assignment. Using data on
           Peru’s nationwide teacher allocation mechanism, we estimate a rich model of applicants’ behavior,
           teacher effectiveness and schools’ discretionary screening accounting for heterogeneity in schools’
-          preferences and signal-extraction ability. Decentralized screening improves the effectiveness of
+          preferences and signal-extraction ability. Discretionary screening improves the effectiveness of
           selected teachers on average relative to test-based hiring, but its returns vary substantially
-          across schools. We find that efficiently allocating screening capacity according to schools’ signal
+          across schools. We find that efficiently allocating screening discretion according to schools’ signal
           extraction ability is unfeasible. Instead, we show that using teacher value-added measures for
           centralized prescreening can generate large gains and outperforms disclosing that information
           directly to schools. However, prescreening too aggressively leaves more vacancies unfilled as
           schools increasingly compete for the same candidates.
-      - title: "Scholars & the Machine. On Automation and Academic Performance"
+      - title: "Scholars and the Machine: On Automation and Academic Performance"
+        url: "/files/papers/scholars-and-the-machine.pdf"
         coauthors: ["Alessio Garau", "Alessio Moro"]
+        abstract: >-
+          We study how automation affects productivity and rewards within a single high-skilled occupation:
+          research economists. We use the arrival of DYNARE, a software package that automated the numerical
+          solution of DSGE models, as a shock to research production. A heterogeneous-agent model predicts
+          that automating a technical task induces entry and congestion, hurting non-adopting incumbents.
+          Exploiting differential exposure across fields, we find that DYNARE raised output by 34%, almost
+          entirely outside top-25 journals and without improving impact, with an inflow of new authors. The
+          most exposed incumbents lost citation impact relative to less exposed peers, possibly reflecting
+          their limited topic switching.
       - title: "What's in a name? Municipal Mergers, Migration, and Identity"
         coauthors: ["Claudio Deiana", "Andrea Geraci"]
       - title: "A Mentoring Program for Women Empowerment"
